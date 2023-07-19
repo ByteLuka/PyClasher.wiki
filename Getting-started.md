@@ -1,9 +1,9 @@
 # Installing the package
 
-## Alpha 0.0.1 pre-release
+## Alpha 2 0.0.1 pre-release
 
 Because the package is still in the alpha-phase, there is not release on pypi.org. The only way to install the package is by using the pre-release 0.0.1-alpha. It can be installed via pip by using the following command:
-```pip install git+https://github.com/201st-Luka/PyClasher.git@v0.0.1-alpha```
+```pip install git+https://github.com/201st-Luka/PyClasher.git@v0.0.1-alpha2```
 
 ---
 
