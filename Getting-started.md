@@ -122,7 +122,8 @@ import pyclasher
 
 ...
 
-clan = pyclasher.ClanRequest("#example").request()
+with pyclasher_client:
+    clan = pyclasher.ClanRequest("#example").request()
 
 print(clan.name)
 print(clan.member_list)
@@ -134,6 +135,9 @@ import pyclasher
 
 ...
 
+loop.run_until_complete(pyclasher_client.start())
+
+
 async def retrieve_clan(tag):
     return await pyclasher.ClanRequest(tag).request()
 
@@ -143,6 +147,9 @@ clan = loop.run_until_complete(retrieve_clan("#example"))
 print(clan.name)
 for member in clan.member_list:
     print(member.name)
+
+
+loop.run_until_complete(pyclasher_client.close())
 ```
 
 ---
