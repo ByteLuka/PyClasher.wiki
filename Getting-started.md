@@ -7,7 +7,7 @@ Because the package is still in the alpha-phase, there is not release on pypi.or
 
 ---
 
-## Using the package
+# Using the package
 
 To use the Python Package, you have to type the following import statement:
 
@@ -153,3 +153,13 @@ loop.run_until_complete(pyclasher_client.close())
 ```
 
 ---
+
+# Help
+
+The package is still in development. Bugs, errors, ... can occur. Please report everything to the developers. You can use [Discord](discord.gg/6YREXHvRVP) or the GitHub issues.
+
+If you need any help you can also use those channels to get help.
+
+---
+
+Thank you for reading and using my package
