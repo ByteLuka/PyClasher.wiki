@@ -53,6 +53,12 @@ This is useful for testing purpose because you do not have to change the IP addr
 
 Example in non asynchonous context:
 ```py
+import pyclasher
+
+clash_of_clans_dev_portal_email = "your.email@example.com"
+clash_of_clans_dev_portal_password = "yOuR_pAsSwOrD"
+
+
 pyclasher_client = pyclasher.PyClasherClient.from_login(
     clash_of_clans_dev_portal_email,
     clash_of_clans_dev_portal_password,
