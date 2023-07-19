@@ -51,7 +51,7 @@ This is useful for testing purpose because you do not have to change the IP addr
 
 **ATTENTION**: The retrieved tokens are only valid for 3599 seconds, so they are invalid if a session of one hour expires.
 
-Example in non asynchonous context:
+Example in non-asynchonous context:
 ```py
 import pyclasher
 
@@ -72,8 +72,11 @@ import asyncio
 
 import pyclasher
 
+
 clash_of_clans_dev_portal_email = "your.email@example.com"
 clash_of_clans_dev_portal_password = "yOuR_pAsSwOrD"
+
+loop = asyncio.new_event_loop()
 
 
 async def create_client():
@@ -84,9 +87,62 @@ async def create_client():
     )
 
 
-client = asyncio.run(create_client())
+pyclasher_client = loop.run_until_complete(create_client())
 ```
 
 `pyclasher.PyClasherClient.from_login(...)` takes similar arguments to the `PyClasherClient` with the exception that the tokens are replaced by the email and password fields. There is one extra option: `login_count` - it is used to log in multiple times to the ClashOfClans developer portal to retrieve multiple tokens so multiple requests can be executed in parallel.
 
-It can be used in non-asynchronous and asynchronous context. The only difference is that `pyclasher.PyClasherClient.from_login(...)` has to be awaited in asynchronous context and uses the running event loop instead of creating one. 
+It can be used in non-asynchronous and asynchronous context. The only difference is that `pyclasher.PyClasherClient.from_login(...)` has to be awaited in asynchronous context and uses the running event loop instead of creating one.
+
+---
+
+## Making the first request
+
+The requests are located in the sub package `pyclasher.requests` but they are also available in the main package. All the requests are following the same principles. The Request class takes values that are required for the request and the request can be done using the `request()` method on the request class. Asynchronous and non asynchronous contexts are available. 
+
+But before requesting, the `PyClasherClient` has to be started. 
+
+**ATTENTION**: The context must be the same where you execute the requests and where you start the client. If you use the asynchronous context, the event loop for starting the client must be the same as for executing the requests. Otherwise an infinite loop may occur because the aiohttp.ClientSession needs to run in the same event loop.
+
+Example in non-asynchronous context:
+``py
+import pyclasher
+
+...
+
+clan = pyclasher.ClanRequest("#example").request()
+
+print(clan.name)
+print(clan.member_list)
+```
+
+Example in asynchronous context:
+``py
+import pyclasher
+
+...
+
+clan = pyclasher.ClanRequest("#example").request()
+
+print(clan.name)
+print(clan.member_list)
+```
+
+Example in asynchronous context:
+```py
+import pyclasher
+
+...
+
+async def retrieve_clan(tag):
+    return await pyclasher.ClanRequest(tag).request()
+
+
+clan = loop.run_until_complete(retrieve_clan("#example"))
+
+print(clan.name)
+for member in clan.member_list:
+    print(member.name)
+```
+
+---
